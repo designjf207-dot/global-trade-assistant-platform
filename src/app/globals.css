@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f4efe6;
+  --color-paper2: #ece5d8;
+  --color-card: #fbf8f2;
+  --color-ink: #15181c;
+  --color-ink2: #3d4147;
+  --color-port: #0e2e48;
+  --color-port2: #1b4e75;
+  --color-deep: #08202f;
+  --color-kraft: #8a8175;
+  --color-rule: #d9d0c1;
+  --color-stamp: #c4402a;
+  --color-verd: #1e6f5c;
+  --color-amber: #a8741a;
+
+  --font-display: "Amiri", "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(138, 129, 117, 0.05) 0 1px, transparent 1px 26px),
+    radial-gradient(circle at 12% 8%, rgba(196, 64, 42, 0.05), transparent 42%);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-stamp);
+  color: #fff;
+}
+
+/* ترويسات وثائق */
+.doc-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-kraft);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* الختم الجمركي */
+.stamp {
+  border: 2px solid var(--color-stamp);
+  color: var(--color-stamp);
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+  opacity: 0.92;
+  box-shadow: inset 0 0 0 1px rgba(196, 64, 42, 0.35);
+}
+
+.stamp-in {
+  animation: stampDrop 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes stampDrop {
+  0% {
+    opacity: 0;
+    transform: rotate(-18deg) scale(1.7);
+  }
+  70% {
+    opacity: 1;
+    transform: rotate(-4deg) scale(0.97);
+  }
+  100% {
+    opacity: 0.92;
+    transform: rotate(-6deg) scale(1);
+  }
+}
+
+/* دخول متتابع لصفوف الجداول */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.reveal.on {
+  opacity: 1;
+  transform: none;
+}
+
+.rule-t {
+  border-top: 1px solid var(--color-rule);
+}
+.rule-b {
+  border-bottom: 1px solid var(--color-rule);
+}
+
+table.manifest {
+  width: 100%;
+  border-collapse: collapse;
+}
+table.manifest th {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-kraft);
+  font-weight: 500;
+  text-align: right;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-ink);
+  white-space: nowrap;
+}
+table.manifest td {
+  padding: 12px;
+  border-bottom: 1px solid var(--color-rule);
+  vertical-align: middle;
+  font-size: 14px;
+}
+table.manifest tbody tr {
+  transition: background 0.2s ease;
+}
+table.manifest tbody tr:hover {
+  background: rgba(14, 46, 72, 0.05);
+}
+
+.bar-track {
+  background: rgba(138, 129, 117, 0.22);
+  overflow: hidden;
+}
+.bar-fill {
+  background: var(--color-port);
+  transition: width 0.7s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: var(--color-rule);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--color-stamp);
+  border: 2px solid var(--color-card);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-card);
+  background: var(--color-stamp);
+  cursor: pointer;
+}
+
+a,
+button {
+  outline-offset: 3px;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-stamp);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001s !important;
+    transition-duration: 0.001s !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
